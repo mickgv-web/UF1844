@@ -35,7 +35,7 @@
                     <em>Reserva para el día</em> <?= $fechaHumana ?>
                 </div>
 
-                <div class="meta" style="margin-bottom: 1rem;">
+                <div class="ui label green" style="margin-bottom: 1rem;">
                     <?= $r->tramo->nombre ?>
                 </div>
 

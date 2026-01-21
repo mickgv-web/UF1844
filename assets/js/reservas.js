@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const btn = document.createElement("button");
       btn.type = "button"; // evitar submit
       btn.className = `ui button ${m.disponible ? "" : "disabled"}`;
-      btn.textContent = `Mesa ${m.numero} (${m.plazas})`;
+      btn.textContent = `Mesa ${m.numero} (${m.plazas} plazas)`;
 
       if (m.disponible) {
         btn.addEventListener("click", () => {
