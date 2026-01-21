@@ -1,0 +1,22 @@
+{
+    "name": "formacom/restaurante",
+    "description": "Reservas Restaurante App",
+    "type": "project",
+    "autoload": {
+        "files": [
+            "helpers/helpers.php"
+        ],
+        "psr-4": {
+            "App\\": "app/",
+            "Core\\": "core/"
+        }
+    },
+    "authors": [
+        {
+            "name": "mickgv-web"
+        }
+    ],
+    "require": {
+        "illuminate/database": "^12.44"
+    }
+}
