@@ -2,7 +2,7 @@
 $current = $_GET['url'] ?? ''; 
 ?>
 
-<header class="ui menu">
+<header class="ui stackable menu">
     <div class="ui container">
 
         <!-- Logo -->
