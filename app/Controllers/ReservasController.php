@@ -89,6 +89,7 @@ class ReservasController extends Controller
             'fecha' => $fecha
         ]);
 
+        $_SESSION['success'] = 'Reserva creada correctamente.'; 
         redirect('reservas');
     }
 
@@ -107,6 +108,7 @@ class ReservasController extends Controller
             $reserva->delete();
         }
 
+        $_SESSION['success'] = 'Reserva cancelada correctamente.';
         redirect('reservas');
     }
 }

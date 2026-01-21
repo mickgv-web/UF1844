@@ -15,7 +15,9 @@
 
     <?php require __DIR__ . '/../partials/header.php'; ?>
 
+    
     <main id="app">
+        <?php require __DIR__ . '/../partials/flash.php'; ?>
         <?= $content ?>
     </main>
 

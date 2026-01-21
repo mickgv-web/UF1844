@@ -1,56 +1,45 @@
-<?php $title = 'Nueva Reserva'; ?>
+<?php $title = 'Crear Reserva'; ?>
 
-<h2 class="ui header">
-    <div class="content"><?= $title ?></div>
-</h2>
+<h2 class="ui header"><?= $title ?></h2>
 
-<?php if (!empty($error)): ?>
-    <div class="ui negative message">
-        <div class="header">No se pudo completar la reserva</div>
-        <p><?= $error ?></p>
-    </div>
-<?php endif; ?>
+<form class="ui form" action="<?= url('reservas/store') ?>" method="POST">
 
-<form class="ui form" method="POST" action="<?= url('reservas/store') ?>" id="reservaForm">
+    <!-- Inyectamos BASE_URL para el JS -->
+    <script>
+        const BASE_URL = "<?= BASE_URL ?>";
+    </script>
 
-    <div class="required field">
-        <label><i class="calendar icon"></i> Fecha</label>
-        <input type="date" name="fecha" required value="<?= date('Y-m-d') ?>">
-    </div>
-
-    <div class="required field">
-        <label><i class="utensils icon"></i> Mesa</label>
-        <select name="mesa_id" class="ui dropdown" required>
-            <option value="">Selecciona una mesa</option>
-            <?php foreach ($mesas as $m): ?>
-                <option value="<?= $m->mesa_id ?>">
-                    Mesa <?= $m->numero ?> (<?= $m->plazas ?> plazas)
-                </option>
-            <?php endforeach; ?>
-        </select>
+    <!-- Calendario visual -->
+    <div class="field">
+        <label>Fecha</label>
+        <div class="ui calendar" id="calendar">
+            <div class="ui fluid input left icon">
+                <i class="calendar icon"></i>
+                <input type="text" id="fecha" name="fecha" placeholder="Selecciona un día" autocomplete="off">
+            </div>
+        </div>
     </div>
 
-    <div class="required field">
-        <label><i class="clock outline icon"></i> Tramo horario</label>
-        <select name="tramo_horario_id" class="ui dropdown" required>
-            <option value="">Selecciona un tramo</option>
-            <?php foreach ($horarios as $h): ?>
-                <option value="<?= $h->tramo_horario_id ?>">
-                    <?= $h->nombre ?>
-                </option>
-            <?php endforeach; ?>
-        </select>
+    <!-- Mesas -->
+    <div class="field">
+        <label>Mesas disponibles</label>
+        <div id="mesas" class="ui buttons"></div>
+        <input type="hidden" name="mesa_id" id="mesa_id">
     </div>
 
-    <button class="ui primary button" type="submit">
-        <i class="check icon"></i>
+    <!-- Tramos -->
+    <div class="field">
+        <label>Tramos disponibles</label>
+        <div id="tramos" class="ui buttons"></div>
+        <input type="hidden" name="tramo_horario_id" id="tramo_id">
+    </div>
+
+    <!-- Botón reservar -->
+    <button type="submit" class="ui primary disabled button" id="btnReservar">
         Reservar
     </button>
+
 </form>
 
-<div class="ui divider"></div>
-
-<a href="<?= url('reservas') ?>" class="ui small button">
-    <i class="arrow left icon"></i>
-    Volver a mis reservas
-</a>
+<!-- Cargar JS específico -->
+<script src="<?= asset('js/reservas.js') ?>"></script>

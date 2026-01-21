@@ -74,4 +74,15 @@ class Controller
     {
         redirect($path);
     }
+
+    /**
+     * Envía una respuesta JSON
+     */
+    protected function json($data, $status = 200)
+    {
+        http_response_code($status);
+        header('Content-Type: application/json');
+        echo json_encode($data);
+        exit;
+    }
 }
