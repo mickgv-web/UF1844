@@ -23,14 +23,14 @@
     <!-- Mesas -->
     <div class="field">
         <label>Mesas disponibles</label>
-        <div id="mesas" class="ui buttons"></div>
+        <div id="mesas" class="ui stackable buttons"></div>
         <input type="hidden" name="mesa_id" id="mesa_id">
     </div>
 
     <!-- Tramos -->
     <div class="field">
         <label>Tramos disponibles</label>
-        <div id="tramos" class="ui buttons"></div>
+        <div id="tramos" class="ui stackable buttons"></div>
         <input type="hidden" name="tramo_horario_id" id="tramo_id">
     </div>
 
