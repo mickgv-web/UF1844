@@ -20,20 +20,31 @@ class ApiController extends Controller
 
         // -----------------------------------------
         // 1. Mesas disponibles para esa fecha
+        //    (una mesa está disponible si tiene
+        //     al menos un tramo libre)
         // -----------------------------------------
         $mesas = Mesa::all();
+        $tramos = TramoHorario::all();
+
         $mesasData = [];
 
         foreach ($mesas as $m) {
-            $ocupada = Reserva::where('fecha', $fecha)
+
+            // Contar cuántos tramos están ocupados para esta mesa en esta fecha
+            $tramosOcupados = Reserva::where('fecha', $fecha)
                 ->where('mesa_id', $m->mesa_id)
-                ->exists();
+                ->count();
+
+            $totalTramos = count($tramos);
+
+            // Disponible si NO están todos los tramos ocupados
+            $disponible = $tramosOcupados < $totalTramos;
 
             $mesasData[] = [
                 'id' => $m->mesa_id,
                 'numero' => $m->numero,
                 'plazas' => $m->plazas,
-                'disponible' => !$ocupada
+                'disponible' => $disponible
             ];
         }
 
@@ -51,7 +62,6 @@ class ApiController extends Controller
         // -----------------------------------------
         // 3. Tramos disponibles para esa mesa
         // -----------------------------------------
-        $tramos = TramoHorario::all();
         $tramosData = [];
 
         foreach ($tramos as $t) {
